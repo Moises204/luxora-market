@@ -1,12 +1,18 @@
-# LUXORA
+# LUXORA Market
 
-Uma experiência digital de tecnologia e smartphones.
+Protótipo web responsivo para apresentar categorias de tecnologia móvel, planos de referência e ferramentas educativas.
 
-## Estado do projeto
-Primeira versão de interface (frontend demonstrativo). Os planos e valores são simulações ilustrativas, não ofertas de investimento nem promessa de rendimento.
+## Estrutura
+- `index.html` — página inicial.
+- `assets/css/styles.css` — identidade visual e responsividade.
+- `assets/js/app.js` — interações e cálculos locais.
+- `pages/` — planos, painel, recompensas, equipa, taxas, administração e páginas informativas.
 
 ## Executar
-Abra `index.html` num navegador ou publique o repositório num serviço de hospedagem estática, como Vercel.
+Projeto estático: abra `index.html` ou publique o repositório na Vercel como projeto **Other** sem comando de build e com diretório raiz `./`.
 
-## Segurança e pagamentos
-Esta versão não movimenta dinheiro, não aceita depósitos nem processa levantamentos reais. Autenticação, comissões comerciais e qualquer fluxo financeiro exigem backend seguro, validação jurídica e controlos antifraude antes de produção.
+## Limitações importantes
+Esta versão não tem backend, autenticação, pagamentos, depósitos, saldo real, comissões pagas ou levantamentos. Os valores e cálculos são demonstrações educativas, não são ofertas financeiras nem rendimentos garantidos. Não utilize a página administrativa como sistema protegido. Antes de qualquer lançamento com dados pessoais ou transações, implemente backend seguro, controlo de acesso, auditoria, termos legais e revisão regulatória.
+
+## Publicação
+A Vercel pode publicar diretamente os ficheiros estáticos a partir da branch `main`.
