@@ -33,7 +33,7 @@ create policy investment_positions_admin_read on public.investment_positions for
 drop policy if exists investment_earnings_owner_read on public.investment_earnings;
 create policy investment_earnings_owner_read on public.investment_earnings for select to authenticated using (user_id=auth.uid());
 drop policy if exists investment_earnings_admin_read on public.investment_earnings;
-create policy investment_earnings_admin_read on public.investment_earnings for all to authenticated using (exists(select 1 from public.profiles p where p.id=auth.uid() and p.role='admin')) with check (exists(select 1 from public.profiles p where p.id=auth.uid() and p.role='admin'));
+create policy investment_earnings_admin_read on public.investment_earnings for select to authenticated using (exists(select 1 from public.profiles p where p.id=auth.uid() and p.role='admin'));
 comment on table public.investment_plans is 'Catálogo fechado até aprovação legal e operacional.';
 comment on table public.investment_positions is 'Registos sem subscrição pública ou débito de carteira nesta fase.';
 comment on table public.investment_earnings is 'Só registos de rendimento suportados por vendas comerciais verificadas.';
