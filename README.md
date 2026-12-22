@@ -1,18 +1,27 @@
-# LUXORA Market
+# LUXORA MARKET
 
-Protótipo web responsivo para apresentar categorias de tecnologia móvel, planos de referência e ferramentas educativas.
+Aplicação web estática com frontend responsivo, Supabase Auth e PostgreSQL/RLS.
 
 ## Estrutura
-- `index.html` — página inicial.
-- `assets/css/styles.css` — identidade visual e responsividade.
-- `assets/js/app.js` — interações e cálculos locais.
-- `pages/` — planos, painel, recompensas, equipa, taxas, administração e páginas informativas.
+- `index.html` — página inicial e identidade visual.
+- `assets/css/styles.css` — estilos existentes.
+- `assets/js/app.js` — navegação e utilitários de interface.
+- `assets/js/supabase.js` — autenticação.
+- `assets/js/backend.js` — operações Supabase das páginas.
+- `pages/` — autenticação, painel, catálogo, pedidos, recompensas, equipa e administração.
 
-## Executar
-Projeto estático: abra `index.html` ou publique o repositório na Vercel como projeto **Other** sem comando de build e com diretório raiz `./`.
+## Backend
+Projeto Supabase: `oncizateigwaqbmjejdl` (LUXORA MARKET).
+As tabelas públicas com dados privados têm RLS ativado. Operações de saldo e revisão são executadas por funções PostgreSQL com verificação de sessão e de função administrativa. A chave publishable é usada no browser; nenhuma service-role key é incluída no frontend.
 
-## Limitações importantes
-Esta versão não tem backend, autenticação, pagamentos, depósitos, saldo real, comissões pagas ou levantamentos. Os valores e cálculos são demonstrações educativas, não são ofertas financeiras nem rendimentos garantidos. Não utilize a página administrativa como sistema protegido. Antes de qualquer lançamento com dados pessoais ou transações, implemente backend seguro, controlo de acesso, auditoria, termos legais e revisão regulatória.
+## Configuração pendente no painel Supabase
+Em Authentication → URL Configuration:
+- Site URL: domínio de produção da LUXORA.
+- Redirect URLs: domínio de produção e `/pages/**` para confirmação e recuperação de conta.
+Confirme também o método Email e a política de confirmação.
+
+## Limites operacionais
+Não existe gateway bancário ou carteira móvel ligado. Um comprovativo não confirma um pagamento; a revisão administrativa deve ser confrontada com o extrato do prestador. Pedidos de depósito aprovados apenas registam a verificação e não creditam automaticamente saldo. Levantamentos permanecem sujeitos a fundos legítimos, reserva transacional e confirmação externa do pagamento. O catálogo não constitui produto de investimento, não calcula juros nem promete rendimentos. Atividade financeira só deve ser ativada após autorização legal e integração com prestadores autorizados.
 
 ## Publicação
-A Vercel pode publicar diretamente os ficheiros estáticos a partir da branch `main`.
+O repositório `Moises204/luxora-market` está ligado ao projeto Vercel existente `luxora-market`; commits na branch `main` acionam a publicação.
