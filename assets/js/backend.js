@@ -16,7 +16,10 @@
    sb.from('user_activity').select('id').eq('user_id',p.id).eq('event_type','plan_joined'),
    sb.from('reward_redemptions').select('id').eq('user_id',p.id)
   ]);
-  const {count:investmentCount,error:investmentError}=await sb.from('investment_positions').select('id',{count:'exact',head:true}).eq('user_id',p.id);\n  const clock=()=>say('accountDateTime',new Date().toLocaleString('pt-AO',{dateStyle:'medium',timeStyle:'short'}));clock();if(!window.__luxoraClock){window.__luxoraClock=setInterval(clock,60000)}\n  if(investmentError)console.error(investmentError);\n  if(we)say('walletError','Não foi possível carregar o saldo: '+we.message);
+  const {count:investmentCount,error:investmentError}=await sb.from('investment_positions').select('id',{count:'exact',head:true}).eq('user_id',p.id);
+  const clock=()=>say('accountDateTime',new Date().toLocaleString('pt-AO',{dateStyle:'medium',timeStyle:'short'}));clock();if(!window.__luxoraClock){window.__luxoraClock=setInterval(clock,60000)}
+  if(investmentError)console.error(investmentError);
+  if(we)say('walletError','Não foi possível carregar o saldo: '+we.message);
   say('availableBalance',money(w?.available_kz||0));say('reservedBalance',money(w?.reserved_kz||0));say('activityCount',String(logs?.length||0));say('rewardCount',String(rewards?.length||0));say('planCount',String(plans?.length||0));say('investmentCount',String(investmentCount||0));
   const body=$('ledgerRows');if(body){body.innerHTML='';if(le){body.innerHTML='<tr><td colspan="4">Erro ao carregar histórico.</td></tr>'}else if(!logs?.length){body.innerHTML='<tr><td colspan="4">Sem operações registadas.</td></tr>'}else logs.forEach(x=>{const tr=document.createElement('tr');[new Date(x.created_at).toLocaleString('pt-AO'),x.description,x.direction==='credit'?'+':'−',money(x.amount_kz)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)})}
   const form=$('profileForm');if(form){form.fullName.value=p.full_name||'';form.phone.value=p.phone||'';form.province.value=p.province||''}
